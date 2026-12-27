@@ -1,0 +1,267 @@
+{
+ "program": "finwhale-safety-strict",
+ "field": "partial-synchrony-bft",
+ "instance": "finwhale-f-plus-one",
+ "value": 1,
+ "claims": "known",
+ "artifact": {
+  "n": 4,
+  "f": 1,
+  "p": 1,
+  "byzantine": [
+   2,
+   3
+  ],
+  "byzantine_blocks": [
+   {
+    "id": "a2",
+    "author": 2,
+    "round": 1,
+    "parents": [
+     "g0",
+     "g1",
+     "g2",
+     "g3"
+    ]
+   },
+   {
+    "id": "a3",
+    "author": 3,
+    "round": 1,
+    "parents": [
+     "g0",
+     "g1",
+     "g2",
+     "g3"
+    ]
+   },
+   {
+    "id": "bA",
+    "author": 2,
+    "round": 2,
+    "parents": [
+     "a0",
+     "a1",
+     "a3"
+    ]
+   },
+   {
+    "id": "bB",
+    "author": 2,
+    "round": 2,
+    "parents": [
+     "a0",
+     "a1",
+     "a3"
+    ]
+   },
+   {
+    "id": "d2",
+    "author": 3,
+    "round": 2,
+    "parents": [
+     "a0",
+     "a1",
+     "a2"
+    ]
+   },
+   {
+    "id": "f2A",
+    "author": 2,
+    "round": 3,
+    "parents": [
+     "bA",
+     "c0",
+     "d2"
+    ]
+   },
+   {
+    "id": "f3A",
+    "author": 3,
+    "round": 3,
+    "parents": [
+     "bA",
+     "c0",
+     "d2"
+    ]
+   },
+   {
+    "id": "f2B",
+    "author": 2,
+    "round": 3,
+    "parents": [
+     "bB",
+     "c1",
+     "d2"
+    ]
+   },
+   {
+    "id": "f3B",
+    "author": 3,
+    "round": 3,
+    "parents": [
+     "bB",
+     "c1",
+     "d2"
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "v": 0,
+    "action": "create",
+    "id": "a0",
+    "round": 1,
+    "parents": [
+     "g0",
+     "g1",
+     "g2",
+     "g3"
+    ]
+   },
+   {
+    "v": 1,
+    "action": "create",
+    "id": "a1",
+    "round": 1,
+    "parents": [
+     "g0",
+     "g1",
+     "g2",
+     "g3"
+    ]
+   },
+   {
+    "v": 0,
+    "action": "deliver",
+    "block": "a1"
+   },
+   {
+    "v": 1,
+    "action": "deliver",
+    "block": "a0"
+   },
+   {
+    "v": 0,
+    "action": "deliver",
+    "block": "a2"
+   },
+   {
+    "v": 0,
+    "action": "deliver",
+    "block": "a3"
+   },
+   {
+    "v": 1,
+    "action": "deliver",
+    "block": "a2"
+   },
+   {
+    "v": 1,
+    "action": "deliver",
+    "block": "a3"
+   },
+   {
+    "v": 0,
+    "action": "create",
+    "id": "c0",
+    "round": 2,
+    "parents": [
+     "a0",
+     "a1",
+     "a2",
+     "a3"
+    ]
+   },
+   {
+    "v": 1,
+    "action": "create",
+    "id": "c1",
+    "round": 2,
+    "parents": [
+     "a0",
+     "a1",
+     "a2",
+     "a3"
+    ]
+   },
+   {
+    "v": 0,
+    "action": "deliver",
+    "block": "bA"
+   },
+   {
+    "v": 0,
+    "action": "deliver",
+    "block": "d2"
+   },
+   {
+    "v": 1,
+    "action": "deliver",
+    "block": "bB"
+   },
+   {
+    "v": 1,
+    "action": "deliver",
+    "block": "d2"
+   },
+   {
+    "v": 0,
+    "action": "create",
+    "id": "e0",
+    "round": 3,
+    "parents": [
+     "c0",
+     "bA",
+     "d2"
+    ]
+   },
+   {
+    "v": 1,
+    "action": "create",
+    "id": "e1",
+    "round": 3,
+    "parents": [
+     "c1",
+     "bB",
+     "d2"
+    ]
+   },
+   {
+    "v": 0,
+    "action": "deliver",
+    "block": "f2A"
+   },
+   {
+    "v": 0,
+    "action": "deliver",
+    "block": "f3A"
+   },
+   {
+    "v": 1,
+    "action": "deliver",
+    "block": "f2B"
+   },
+   {
+    "v": 1,
+    "action": "deliver",
+    "block": "f3B"
+   },
+   {
+    "v": 0,
+    "action": "decide"
+   },
+   {
+    "v": 1,
+    "action": "decide"
+   }
+  ],
+  "conflict": {
+   "validators": [
+    0,
+    1
+   ],
+   "slot": 2
+  }
+ }
+}
